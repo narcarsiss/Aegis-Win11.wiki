@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="https://github.com/narcarsiss/Aegis-Win11/blob/main/assets/aegis-shield-base.png" alt="Aegis shield base" width="50%" />
+</p>
+
+---
+
 # Aegis Win11 Security Architecture & Compliance Audit Report
 
 **Document Revision:** 1.8.0  

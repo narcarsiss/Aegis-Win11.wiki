@@ -7,7 +7,7 @@ Welcome to the central technical documentation portal for the Aegis Win11 Enterp
 ## Systems Architecture Blueprint
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/narcarsiss/Aegis-Win11/main/assets/AgeisArchitecture.svg" alt="Aegis Win11 Systems Architecture" width="100%" />
+  <img src="https://github.com/narcarsiss/Aegis-Win11/blob/main/assets/aegis-parameter-matrix.png" alt="Aegis Win11 parameter matrix" width="100%" />
 </p>
 
 ---

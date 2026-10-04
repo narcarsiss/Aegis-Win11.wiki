@@ -465,11 +465,14 @@ Remove-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Cryptography" -Name
 
 * **Policy Name:** Privacy Toggles, Experience Control & Cloud Mitigation Matrix  
 * **Target State:** Enabled  
-* **Registry Hive:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent`  
+* **Registry Hives:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent`, `HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection`  
 * **Configuration Values:** `DisableWindowsConsumerFeatures` = `1`, `AllowTelemetry` = `0` (REG_DWORD)  
 * **Technical Function:** Deactivates automated speech analysis, cloud content suggestions, targeted advertising identifiers, and consumer feedback prompts.  
 * **Beneficial Use Case:** Eliminates background operating system telemetry and advertising telemetry egress.  
-* **NOC / Performance Warnings:** None.  
+* **NOC / Performance Warnings:** On Windows 11 Enterprise, IoT Enterprise, and Education editions, `AllowTelemetry = 0` restricts diagnostic emissions strictly to security-critical telemetry.
+
+> [!NOTE]
+> On Windows 11 Pro, the OS silently clamps `AllowTelemetry = 0` to `1` (Basic / Required diagnostic data) at the service layer without raising an error. Complete telemetry suppression (`0`) is architecturally unsupported by Microsoft on Pro and Home SKUs regardless of direct registry injection.  
 
 * **PowerShell Deployment Orchestration:**
 ```powershell

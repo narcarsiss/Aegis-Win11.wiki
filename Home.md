@@ -20,7 +20,7 @@ Aegis Win11 is engineered to replace subjective, community-sourced "debloating" 
 * **Low-Latency Creative Audio Workstations:** Audio Processing Objects (APOs) are unhooked via `DisableAllSoundEffects = 1` and MMCSS audio scheduling thread priorities are locked to Priority 8, preventing DPC latency spikes and buffer underruns in professional studio DAWs while preserving DRM protected media pipelines.
 * **CAD and 3D Compute Stability:** Enforces Hardware-Accelerated GPU Scheduling (HAGS), removes `MAX_PATH` directory limits, suppresses NTFS metadata thrashing, and provides optional 60-second GPU Timeout Detection and Recovery (TDR) limits to prevent driver resets during heavy renders.
 * **Anti-Cheat and Gaming Compatibility:** Excludes global Mandatory ASLR and strict kernel driver code integrity whitelisting, ensuring unconstrained compatibility with competitive kernel-level anti-cheat platforms (Riot Vanguard, Easy Anti-Cheat, BattlEye) and gaming clients (Steam, Epic Games).
-* **Enterprise Identity Ready:** Dynamically provisions hardware-anchored administrative accounts (`MHS-$StickerID-Admin`), disables the well-known built-in Administrator, and provides conditional UAC remote token relaxation for Microsoft Entra ID and Windows LAPS deployments.
+* **Enterprise Identity Ready:** Dynamically provisions hardware-anchored administrative accounts (`Aegis$StickerID`), disables the well-known built-in Administrator, and provides conditional UAC remote token relaxation for Microsoft Entra ID and Windows LAPS deployments.
 
 ---
 
@@ -67,5 +67,8 @@ USB_ROOT:\
 ### 3. Execution
 1. Connect the USB drive to the target physical workstation.
 2. Boot into the UEFI USB installer.
-3. Windows Setup parses `autounattend.xml`, executes automated 4096-byte page-aligned partitioning on Disk 0, mirrors the `$OEM$\$1` folder structure to `C:\Aegis\`, and executes `AegisWin11_Deploy.ps1` silently during `FirstLogonCommands`.
-4. Review the generated deployment audit document located at `C:\Windows\Panther\Aegis_Deployment_Report.txt` and delivered directly to the new administrator's desktop upon first logon.
+3. Windows Setup parses `autounattend.xml`, intercepts BitLocker encryption via early FVE registry injection, executes 4096-byte page-aligned partitioning on Disk 0, mirrors `$OEM$\$1` to `C:\Aegis\`, and executes `AegisWin11_Deploy.ps1` non-interactively during `FirstLogonCommands`.
+
+> [!TIP]
+> Review the generated deployment audit documents (`Aegis_Deployment_Report.txt` and `Aegis_Deploy.json`) located at `C:\Windows\Panther\`.  
+> These are delivered directly to the new administrator's desktop upon first logon.

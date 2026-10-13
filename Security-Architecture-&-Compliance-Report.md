@@ -6,9 +6,9 @@
 
 # Aegis Win11 Security Architecture & Compliance Audit Report
 
-**Document Revision:** 1.8.0  
+**Document Revision:** 1.8.1 
 **Author:** Damien John O'Brien / Moosehead Studio  
-**Target Operating System:** Windows 11 Enterprise / Pro (64-bit) Builds 22H2, 23H2, and 24H2  
+**Target Operating System:** Windows 11 Enterprise / Pro / Home, Builds 22H2, 23H2, 24H2, and 26H2  
 **Security Framework Alignment:** CIS Microsoft Windows 11 Enterprise Benchmark (v3.0.0), NIST SP 800-53 Rev 5, DoD DISA Windows 11 STIG  
 
 ---
@@ -145,7 +145,7 @@ Beyond standard compliance toggles, Aegis Win11 provides production infrastructu
 ### Dynamic Hardware Identity Engine
 Static default passwords in deployment scripts represent a severe credential liability. Aegis Win11 dynamically provisions a unique, hardware-bound administrative anchor during installation:
 * Derives a unique 6-character identifier (`$StickerID`) from the system BIOS serial number or a SHA-256 hash of the machine UUID and MAC address.
-* Provisions `MHS-$StickerID-Admin` with a 24-character cryptographic password generated at runtime via `.NET` entropy (`RandomNumberGenerator`).
+* Provisions `Aegis$StickerID` with a 24-character cryptographic password generated at runtime via `.NET` entropy (`RandomNumberGenerator`), ensuring complete NetBIOS and SAM account length compliance.
 * Enforces an immediate credential reset upon first interactive console login (`net user ... /logonpasswordchg:yes`).
 * Disables the built-in, well-known `Administrator` account (`SID S-1-5-500`) to eliminate credential-stuffing targets.
 
@@ -155,6 +155,7 @@ Static default passwords in deployment scripts represent a severe credential lia
 * Executes silent handoff to `AegisWin11_Deploy.ps1` from staging media without requiring network imaging infrastructure or manual technician clicks.
 
 ### Physical 4KB Allocation Unit Page Alignment
+* Pre-emptively injects BitLocker FVE XTS-AES-256 parameters during the `specialize` pass of `autounattend.xml`, eliminating the default 128-bit encryption loop triggered by Windows 11 modern standby hardware.  
 * Enforces `BlockAllocationSize = 4096` during the WinPE partitioning pass on volume `C:`, matching NTFS cluster geometry to physical 4KB NAND pages.
 * Eliminates Read-Modify-Write (RMW) degradation loops at the controller tier, extending flash endurance and reducing I/O write latency.
 * Injects native `stornvme\Parameters\Device` parameters (`IdleTimeout = 0`, `EnableD3 = 0`) to keep NVMe controller links in power state D0 continuously, eliminating wake-up latency during intense I/O bursts.
@@ -168,7 +169,7 @@ Standard debloaters frequently break audio pipelines by removing core media serv
 
 ### Enterprise Browser & Diagnostic Isolation
 * Enforces 33 group policies across Microsoft Edge and Brave Browser to mandate DNS-over-HTTPS (DoH), Encrypted Client Hello (ECH), third-party tracking protection, and DuckDuckGo default search routing.
-* Strips consumer telemetry hooks, Diagnostic Data tracking, Windows Recall snapshot providers, and Windows Copilot AppX dependencies while preserving essential hardware driver updates.
+* Strips consumer telemetry hooks, Diagnostic Data tracking, Windows Settings Cloud Synchronization (`DisableSettingSync = 2`), Windows Recall snapshot providers, and Windows Copilot AppX dependencies while preserving essential hardware driver updates.
 
 ### Native Application Orchestration
 * Incorporates Windows Package Manager (Winget) automation to provision modern runtimes (DirectX, .NET Desktop Runtime, VC++ Redistributables), terminal environments (PowerShell 7, Windows Terminal, Oh My Posh), and verified utilities directly during setup, hardened with NLA network polling.
@@ -206,6 +207,9 @@ Remove-Item -Path "$env:TEMP\secpol_verify.inf" -Force
 
 # 7. Verify 4KB Allocation Unit Size
 Get-Volume -DriveLetter C | Select-Object DriveLetter, AllocationUnitSize, FileSystemLabel
+
+# 8. Run Post-Feature Update Baseline Audit
+powershell.exe -ExecutionPolicy Bypass -File .\Post-FeatureUpdate-Compare-AegisBase.ps1 -AuditOnly
 ```
 
 ---

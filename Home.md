@@ -1,6 +1,10 @@
 # Aegis Win11 Enterprise Infrastructure Wiki
 
-Welcome to the central technical documentation portal for the Aegis Win11 Enterprise Deployment Toolkit. This repository houses the architectural specifications, policy matrices, compliance benchmarks, and deployment runbooks for the automated provisioning pipeline.
+---
+
+**Document Version:** 1.8.0  
+**Author:** Damien John O'Brien / Moosehead Studio  
+**Target Scope:** Welcome to the central technical documentation portal for the Aegis Win11 Enterprise Deployment Toolkit. This repository houses the architectural specifications, policy matrices, compliance benchmarks, and deployment run-books for the automated provisioning pipeline.
 
 ---
 

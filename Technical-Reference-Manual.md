@@ -1,8 +1,21 @@
-# Windows 11 Enterprise Unified Policy & Feature Matrix: Technical Reference Manual
+# Technical Reference Manual
 
-**Document Version:** 1.8.0  
-**Author:** Damien John O'Brien / Moosehead Studio  
-**Target Scope:** High-Performance Gaming, Digital Audio Workstations (DAWs), CAD Suites, and Hardened Enterprise Endpoints  
+<!-- AEGIS-METADATA:START
+Document-Version: 1.8.0
+Document-Type: Technical Reference Documentation
+Maintainer: Moosehead Studio
+AEGIS-METADATA:END -->
+<!-- AEGIS-REVISION-MATRIX:START -->
+<!-- AEGIS-REVISION-MATRIX:END -->
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/narcarsiss/Aegis-Win11/main/assets/aegis-shield-base.png" alt="Aegis shield base" width="25%" />
+</p>
+
+**Document revision:** `1.8.0`  
+**Maintained by:** Moosehead Studio  
+**Target Operating System:** Windows 11 Ent / Edu / Pro / Home.
+**Builds** 22H2, 23H2, 24H2, 26H2  
 
 ---
 
@@ -1171,3 +1184,4 @@ if ($EnableLAPS_EntraIDSupport) {
 } else {
     Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Lsa" -Name "RestrictAnonymousSAM" -Value 1 -Type DWord -Force
 }
+

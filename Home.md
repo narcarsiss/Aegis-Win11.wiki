@@ -1,18 +1,24 @@
-# Aegis Win11 Enterprise Infrastructure Wiki
+# Aegis Windows 11 Enterprise Infrastructure Wiki
 
----
-
-**Document Version:** 1.8.0  
-**Author:** Damien John O'Brien / Moosehead Studio  
-**Target Scope:** Welcome to the central technical documentation portal for the Aegis Win11 Enterprise Deployment Toolkit. This repository houses the architectural specifications, policy matrices, compliance benchmarks, and deployment run-books for the automated provisioning pipeline.
-
----
-
-## Systems Architecture Blueprint
+<!-- AEGIS-METADATA:START
+Document-Version: 1.8.0
+Document-Type: Enterprise Infrastructure Documentation
+Maintainer: Moosehead Studio
+AEGIS-METADATA:END -->
+<!-- AEGIS-REVISION-MATRIX:START -->
+<!-- AEGIS-REVISION-MATRIX:END -->
 
 <p align="center">
-  <img src="https://github.com/narcarsiss/Aegis-Win11/blob/main/assets/aegis-parameter-matrix.png" alt="Aegis Win11 parameter matrix" width="100%" />
+  <img src="https://raw.githubusercontent.com/narcarsiss/Aegis-Win11/main/assets/aegis-shield-base.png" alt="Aegis shield base" width="25%" />
 </p>
+
+**Document revision:** `1.8.0`  
+**Maintained by:** Moosehead Studio  
+**Target Operating System:** Windows 11 Ent / Edu / Pro / Home.  
+**Builds** 22H2, 23H2, 24H2, 26H2  
+
+
+The central technical reference for the Aegis Win11 Enterprise Deployment Toolkit, covering system architecture, security policies, compliance baselines, and deployment procedures.
 
 ---
 
@@ -25,6 +31,14 @@ Aegis Win11 is engineered to replace subjective, community-sourced "debloating" 
 * **CAD and 3D Compute Stability:** Enforces Hardware-Accelerated GPU Scheduling (HAGS), removes `MAX_PATH` directory limits, suppresses NTFS metadata thrashing, and provides optional 60-second GPU Timeout Detection and Recovery (TDR) limits to prevent driver resets during heavy renders.
 * **Anti-Cheat and Gaming Compatibility:** Excludes global Mandatory ASLR and strict kernel driver code integrity whitelisting, ensuring unconstrained compatibility with competitive kernel-level anti-cheat platforms (Riot Vanguard, Easy Anti-Cheat, BattlEye) and gaming clients (Steam, Epic Games).
 * **Enterprise Identity Ready:** Dynamically provisions hardware-anchored administrative accounts (`Aegis$StickerID`), disables the well-known built-in Administrator, and provides conditional UAC remote token relaxation for Microsoft Entra ID and Windows LAPS deployments.
+
+---
+
+## Systems Architecture Blueprint
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/narcarsiss/Aegis-Win11/main/assets/aegis-parameter-matrix.png" alt="Aegis Win11 parameter matrix" width="100%" />
+</p>
 
 ---
 
@@ -76,3 +90,4 @@ USB_ROOT:\
 > [!TIP]
 > Review the generated deployment audit documents (`Aegis_Deployment_Report.txt` and `Aegis_Deploy.json`) located at `C:\Windows\Panther\`.  
 > These are delivered directly to the new administrator's desktop upon first logon.
+
